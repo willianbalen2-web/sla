@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Tabela </title>
+</head>
+
+<body>
+
+    <h1> Teste Tabela De Produtos </h1>
+
+    <button id="btnNovo">
+        Novo Produto
+    </button>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th> Nome </th>
+
+                <th> Preço </th>
+
+                <th> Ações </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="gridProdutos">
+            <tr>
+                <td> Pc Gamer 5090 </td>
+
+                <td> 1 </td>
+
+                <td> Novo </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <h2> Produto </h2>
+
+            <input
+                type="text"
+                id="inputNome"
+                placeholder="Nome do Produto"
+            >
+
+            <br><br>
+
+            <input
+                type="number"
+                id="inputPreço"
+                placeholder="Preço"
+            >
+
+            <br><br>
+
+            <button id="btnSalvar">
+                Salvar
+            </button>
+
+            <button id="btncancelar">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // LISTA DE PRODUTOS
+        const produtos = [];
+
+        // CONTROLA EDIÇÃO
+        let indiceEdição = null;
+
+        // ELEMENTOS
+        const gridProdutos = document.getElementById("gridProdutos");
+
+        const modal = document.getElementById("modal");
+
+        const btnNovo = document.getElementById("btnNovo");
+
+        const btnSalvar = document.getElementById("btnSalvar");
+
+        const btncancelar = document.getElementById("btncancelar");
+
+        const inputNome = document.getElementById("inputNome");
+
+        const inputPreço = document.getElementById("inputPreço");
+
+        // ABRIR MODAL NOVO
+        btnNovo.addEventListener("click", function () {
+
+            indiceEdição = null;
+
+            inputNome.value = "";
+
+            inputPreço.value = "";
+
+            modal.style.display = "flex";
+
+        });
+
+        // CANCELAR
+        btncancelar.addEventListener("click", function () {
+
+            modal.style.display = "none";
+
+        });
+
+        // SALVAR
+        btnSalvar.addEventListener("click", function () {
+
+            const nome = inputNome.value;
+
+            const preço = inputPreço.value;
+
+            if (nome == "" || preço == "") {
+                alert("Preencha todos os campos");
+                return;
+            }
+
+            // NOVO PRODUTO
+            if (indiceEdição == null) {
+
+                produtos.push({
+                    nome: nome,
+                    preço: preço
+                });
+
+            }
+
+            // ALTERAÇÃO
+            else {
+
+                produtos[indiceEdição].nome = nome;
+                produtos[indiceEdição].preço = preço;
+
+            }
+
+            console.log(produtos);
+
+            atualizarGrid();
+
+            modal.style.display = "none";
+
+        });
+
+        function atualizarGrid() {
+
+            gridProdutos.innerHTML = "";
+
+            produtos.forEach(function (produto, indice) {
+
+                gridProdutos.innerHTML += `
+                    <tr>
+                        <td>${produto.nome}</td>
+
+                        <td>
+                            R$ ${produto.preço}
+                        </td>
+
+                        <td class="ações">
+                            Novo
+                        </td>
+                    </tr>
+                `;
+
+            });
+
+        }
+
+    </script>
+</body>
+</html>
