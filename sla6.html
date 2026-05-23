@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Tabela </title>
+</head>
+
+<style>
+    body{
+        font-size: Arial;
+        padding: 20px;
+    }
+
+    h1{
+        margin-bottom: 20x;
+    }
+
+    button{
+        padding: 10px 15px;
+        cursor: pointer;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    table th,
+    table td{
+        border: 1px solid #029ffa;
+        padding: 10px;
+    }
+
+    .modal{
+        display: none;
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: black;
+
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content{
+        background-color: white;
+        padding: 80px;
+        width: 600px;
+
+    }
+
+    .modal-content input{
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+
+    }
+
+</style>
+<body>
+
+    <h1> Teste Tabela De Produtos </h1>
+
+    <button id="btnNovo">
+        Novo Produto
+    </button>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th> Nome </th>
+
+                <th> Preço </th>
+
+                <th> Ações </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="gridProdutos">
+            <tr>
+                <td>  </td>
+
+                <td>  </td>
+
+                <td>  </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <h2> Produto </h2>
+
+            <input
+                type="text"
+                id="inputNome"
+                placeholder="Nome do Produto"
+            >
+
+            <br><br>
+
+            <input
+                type="number"
+                id="inputPreço"
+                placeholder="Preço"
+            >
+
+            <br><br>
+
+            <button id="btnSalvar">
+                Salvar
+            </button>
+
+            <button id="btncancelar">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // LISTA DE PRODUTOS
+        const produtos = [];
+
+        // CONTROLA EDIÇÃO
+        let indiceEdição = null;
+
+        // ELEMENTOS
+        const gridProdutos = document.getElementById("gridProdutos");
+
+        const modal = document.getElementById("modal");
+
+        const btnNovo = document.getElementById("btnNovo");
+
+        const btnSalvar = document.getElementById("btnSalvar");
+
+        const btncancelar = document.getElementById("btncancelar");
+
+        const inputNome = document.getElementById("inputNome");
+
+        const inputPreço = document.getElementById("inputPreço");
+
+        // ABRIR MODAL NOVO
+        btnNovo.addEventListener("click", function () {
+
+            indiceEdição = null;
+
+            inputNome.value = "";
+
+            inputPreço.value = "";
+
+            modal.style.display = "flex";
+
+        });
+
+        // CANCELAR
+        btncancelar.addEventListener("click", function () {
+
+            modal.style.display = "none";
+
+        });
+
+        // SALVAR
+        btnSalvar.addEventListener("click", function () {
+
+            const nome = inputNome.value;
+
+            const preço = inputPreço.value;
+
+            if (nome == "" || preço == "") {
+                alert("Preencha todos os campos");
+                return;
+            }
+
+            // NOVO PRODUTO
+            if (indiceEdição == null) {
+
+                produtos.push({
+                    nome: nome,
+                    preço: preço
+                });
+
+            }
+
+            // ALTERAÇÃO
+            else {
+
+                produtos[indiceEdição].nome = nome;
+                produtos[indiceEdição].preço = preço;
+
+            }
+
+            console.log(produtos);
+
+            atualizarGrid();
+
+            modal.style.display = "none";
+
+        });
+
+        //ATUALIZAR GRID
+        function atualizarGrid() {
+
+            gridProdutos.innerHTML = "";
+
+            produtos.forEach(function (produto, indice) {
+
+                gridProdutos.innerHTML += `
+                    <tr>
+                        <td>${produto.nome}</td>
+
+                        <td>
+                            R$ ${produto.preço}
+                        </td>
+
+                        <td class="ações">
+
+                            <button onclick="alterarProduto(${indice})">
+                                Alterar
+                            </button>
+
+                            <button onclick="excluirProduto(${indice})">
+                                Excluir
+                            </button>
+                            
+                        </td>
+                    </tr>
+                `;
+
+            });
+
+        }
+
+        //EXCLUIR
+        function excluirProduto(indice){
+
+            produtos.splice(indice,1);
+
+            atualizarGrid();
+
+            }
+
+        //EDITAR
+        function alterarProduto(indice){
+
+               inputNome.value = produtos[indice].nome;
+
+            inputPreço.value = produtos[indice].preco;
+
+            modal.style.display = "flex";
+            
+            indiceEdição = indice;
+
+            console.log("produtos",produtos);
+
+            console.log("indice",indice);
+
+            console.log(produtos[indice].nome);
+
+            console.log(produtos[indice].preco);
+            
+           
+        }
+        
+    </script>
+</body>
+</html>
