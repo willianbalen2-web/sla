@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title> Tabela </title>
+    <title>Tabela</title>
 </head>
 
 <style>
     body{
-        font-size: Arial;
+        font-family: Arial;
         padding: 20px;
     }
 
     h1{
-        margin-bottom: 20x;
+        margin-bottom: 20px;
     }
 
     button{
@@ -52,23 +52,21 @@
         background-color: white;
         padding: 80px;
         width: 600px;
-
     }
 
     .modal-content input{
         width: 100%;
         padding: 10px;
         margin-bottom: 10px;
-
     }
-
 </style>
+
 <body>
 
-    <h1> Teste Tabela De Produtos </h1>
+    <h1>Minha Tabela de Jogos</h1>
 
     <button id="btnNovo">
-        Novo Produto
+        Novo Jogo
     </button>
 
     <table>
@@ -76,23 +74,35 @@
         <thead>
 
             <tr>
-                <th> Nome </th>
+                <th>Nome</th>
 
-                <th> Preço </th>
+                <th>Nota</th>
 
-                <th> Ações </th>
+                <th>Gênero</th>
+
+                <th>Quanto Tempo Joguei</th>
+
+                <th>Plataforma Onde Joguei</th>
+
+                <th>Ações</th>
 
             </tr>
 
         </thead>
 
-        <tbody id="gridProdutos">
+        <tbody id="gridJogos">
             <tr>
-                <td>  </td>
+                <td></td>
 
-                <td>  </td>
+                <td></td>
 
-                <td>  </td>
+                <td></td>
+
+                <td></td>
+
+                <td></td>
+
+                <td></td>
 
             </tr>
 
@@ -104,20 +114,36 @@
 
         <div class="modal-content">
 
-            <h2> Produto </h2>
+            <h2>Jogo</h2>
 
             <input
                 type="text"
                 id="inputNome"
-                placeholder="Nome do Produto"
+                placeholder="Nome do Jogo"
             >
-
-            <br><br>
 
             <input
                 type="number"
-                id="inputPreço"
-                placeholder="Preço"
+                id="inputNota"
+                placeholder="Nota"
+            >
+
+            <input
+                type="text"
+                id="inputGenero"
+                placeholder="Genero do Jogo"
+            >
+
+            <input
+                type="text"
+                id="inputTempo"
+                placeholder="Tempo de Jogo"
+            >
+
+            <input
+                type="text"
+                id="inputPlataforma"
+                placeholder="Plataforma do Jogo"
             >
 
             <br><br>
@@ -136,14 +162,14 @@
 
     <script>
 
-        // LISTA DE PRODUTOS
-        const produtos = [];
+        // LISTA DE JOGOS
+        const jogos = [];
 
         // CONTROLA EDIÇÃO
-        let indiceEdição = null;
+        let indiceEdicao = null;
 
         // ELEMENTOS
-        const gridProdutos = document.getElementById("gridProdutos");
+        const gridJogos = document.getElementById("gridJogos");
 
         const modal = document.getElementById("modal");
 
@@ -155,16 +181,24 @@
 
         const inputNome = document.getElementById("inputNome");
 
-        const inputPreço = document.getElementById("inputPreço");
+        const inputNota = document.getElementById("inputNota");
+
+        const inputGenero = document.getElementById("inputGenero");
+
+        const inputTempo = document.getElementById("inputTempo");
+
+        const inputPlataforma = document.getElementById("inputPlataforma");
 
         // ABRIR MODAL NOVO
         btnNovo.addEventListener("click", function () {
 
-            indiceEdição = null;
+            indiceEdicao = null;
 
             inputNome.value = "";
-
-            inputPreço.value = "";
+            inputNota.value = "";
+            inputGenero.value = "";
+            inputTempo.value = "";
+            inputPlataforma.value = "";
 
             modal.style.display = "flex";
 
@@ -182,19 +216,28 @@
 
             const nome = inputNome.value;
 
-            const preço = inputPreço.value;
+            const nota = inputNota.value;
 
-            if (nome == "" || preço == "") {
+            const genero = inputGenero.value;
+
+            const tempo = inputTempo.value;
+
+            const plataforma = inputPlataforma.value;
+
+            if (nome == "" || nota == "" || genero == "" || tempo == "" || plataforma == "") {
                 alert("Preencha todos os campos");
                 return;
             }
 
-            // NOVO PRODUTO
-            if (indiceEdição == null) {
+            // NOVO JOGO
+            if (indiceEdicao == null) {
 
-                produtos.push({
+                jogos.push({
                     nome: nome,
-                    preço: preço
+                    nota: nota,
+                    genero: genero,
+                    tempo: tempo,
+                    plataforma: plataforma
                 });
 
             }
@@ -202,12 +245,15 @@
             // ALTERAÇÃO
             else {
 
-                produtos[indiceEdição].nome = nome;
-                produtos[indiceEdição].preço = preço;
+                jogos[indiceEdicao].nome = nome;
+                jogos[indiceEdicao].nota = nota;
+                jogos[indiceEdicao].genero = genero;
+                jogos[indiceEdicao].tempo = tempo;
+                jogos[indiceEdicao].plataforma = plataforma;
 
             }
 
-            console.log(produtos);
+            console.log(jogos);
 
             atualizarGrid();
 
@@ -215,31 +261,35 @@
 
         });
 
-        //ATUALIZAR GRID
+        // ATUALIZAR GRID
         function atualizarGrid() {
 
-            gridProdutos.innerHTML = "";
+            gridJogos.innerHTML = "";
 
-            produtos.forEach(function (produto, indice) {
+            jogos.forEach(function (jogo, indice) {
 
-                gridProdutos.innerHTML += `
+                gridJogos.innerHTML += `
                     <tr>
-                        <td>${produto.nome}</td>
+                        <td>${jogo.nome}</td>
 
-                        <td>
-                            R$ ${produto.preço}
-                        </td>
+                        <td>${jogo.nota}</td>
 
-                        <td class="ações">
+                        <td>${jogo.genero}</td>
 
-                            <button onclick="alterarProduto(${indice})">
+                        <td>${jogo.tempo}</td>
+
+                        <td>${jogo.plataforma}</td>
+
+                        <td class="acoes">
+
+                            <button onclick="alterarJogo(${indice})">
                                 Alterar
                             </button>
 
-                            <button onclick="excluirProduto(${indice})">
+                            <button onclick="excluirJogo(${indice})">
                                 Excluir
                             </button>
-                            
+
                         </td>
                     </tr>
                 `;
@@ -248,37 +298,48 @@
 
         }
 
-        //EXCLUIR
-        function excluirProduto(indice){
+        // EXCLUIR
+        function excluirJogo(indice){
 
-            produtos.splice(indice,1);
+            jogos.splice(indice, 1);
 
             atualizarGrid();
 
-            }
+        }
 
-        //EDITAR
-        function alterarProduto(indice){
+        // EDITAR
+        function alterarJogo(indice){
 
-               inputNome.value = produtos[indice].nome;
+            inputNome.value = jogos[indice].nome;
 
-            inputPreço.value = produtos[indice].preco;
+            inputNota.value = jogos[indice].nota;
+
+            inputGenero.value = jogos[indice].genero;
+
+            inputTempo.value = jogos[indice].tempo;
+
+            inputPlataforma.value = jogos[indice].plataforma;
 
             modal.style.display = "flex";
-            
-            indiceEdição = indice;
 
-            console.log("produtos",produtos);
+            indiceEdicao = indice;
 
-            console.log("indice",indice);
+            console.log("jogos", jogos);
 
-            console.log(produtos[indice].nome);
+            console.log("indice", indice);
 
-            console.log(produtos[indice].preco);
-            
-           
+            console.log(jogos[indice].nome);
+
+            console.log(jogos[indice].nota);
+
+            console.log(jogos[indice].genero);
+
+            console.log(jogos[indice].tempo);
+
+            console.log(jogos[indice].plataforma);
+
         }
-        
+
     </script>
 </body>
 </html>
